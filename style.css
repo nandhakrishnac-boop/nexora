@@ -1,0 +1,361 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #090914;
+    color: white;
+    overflow-x: hidden;
+}
+
+:root {
+    --purple: #a855f7;
+    --blue: #6366f1;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(9,9,20,0.8);
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-btn, .primary-btn {
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(120deg, var(--purple), var(--blue));
+    padding: 13px 25px;
+    border-radius: 30px;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.nav-btn:hover, .primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #a855f780;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    padding: 130px 25px 80px;
+    margin: auto;
+    position: relative;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+    animation: fadeUp 1s ease;
+}
+
+.tag {
+    color: #bd8aff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 85px);
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.hero h1 span, section h2 span {
+    background: linear-gradient(90deg, #c084fc, #6366f1);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-text {
+    color: #999;
+    line-height: 1.9;
+    max-width: 470px;
+    margin: 25px 0;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.secondary-btn {
+    padding: 13px 25px;
+    border: 1px solid #444;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.secondary-btn:hover {
+    background: #ffffff15;
+}
+
+.hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.glow-circle {
+    width: 350px;
+    height: 350px;
+    position: absolute;
+    background: linear-gradient(135deg, #9333ea, #4338ca);
+    filter: blur(110px);
+    opacity: 0.55;
+}
+
+.glass-card {
+    position: relative;
+    width: 340px;
+    height: 410px;
+    border: 1px solid #ffffff30;
+    border-radius: 25px;
+    padding: 30px;
+    background: linear-gradient(135deg,
+        #ffffff18, #ffffff05);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 80px #0008;
+    transform: rotate(4deg);
+    transition: 0.5s;
+}
+
+.glass-card:hover {
+    transform: rotate(0deg) translateY(-10px);
+}
+
+.card-top {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c084fc;
+}
+
+.orbit {
+    font-size: 85px;
+    text-align: center;
+    margin: 20px;
+    color: #c084fc;
+    animation: rotate 10s linear infinite;
+}
+
+.glass-card h2 {
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.glass-card p {
+    color: #aaa;
+    margin-top: 15px;
+}
+
+.scroll-text {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #888;
+}
+
+.section {
+    padding: 110px 25px;
+    text-align: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.about > p:last-child,
+.contact > p:not(.tag) {
+    max-width: 650px;
+    margin: 20px auto;
+    color: #999;
+    line-height: 1.9;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.service-card {
+    background: #151525;
+    border: 1px solid #ffffff12;
+    padding: 40px 25px;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    border-color: #a855f7;
+    background: #1b1930;
+}
+
+.service-icon {
+    font-size: 45px;
+    color: #c084fc;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #999;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.contact {
+    padding-bottom: 130px;
+}
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    border-top: 1px solid #ffffff15;
+}
+
+footer p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media(max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #111120;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 150px;
+    }
+
+    .hero-text {
+        margin: 25px auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .glass-card {
+        width: 300px;
+        height: 380px;
+        margin-top: 30px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scroll-text {
+        display: none;
+    }
+}
